@@ -346,9 +346,9 @@ def render_page(page: dict, lang: str) -> str:
     )
     proof_label = "운영 실적" if is_ko else "Operating proof"
     proof_text = (
-        "2025년 설립 이후 베트남에서 직접 운영 기반을 쌓고 있습니다. 현재 8개 점포를 운영하고, 한국 협업 프로젝트 2개를 진행 중입니다. 2030년까지 300개 점포와 협업 브랜드/파트너 30개를 목표로 in-house ERP, SaaS POS, 배달 앱 기반을 함께 키우고 있습니다."
+        '2025년 법인을 설립한 글로보스는 베트남에서 매장 8개를 운영하고 대만에서 진관을 운영합니다. 자체 POS와 <abbr title="in-house ERP">Office ERP</abbr>로 매장을 관리하며 2030년까지 총 300개 점포 운영을 목표로 합니다.'
         if is_ko
-        else "Founded in 2025, Globos Holdings currently operates 8 stores, runs 2 Korea collaboration projects, and targets 300 stores with 30 collaboration brands/partners by 2030. in-house ERP, SaaS POS, and delivery app infrastructure are connected to the operating model."
+        else "Incorporated in 2025, Globos Holdings operates eight stores in Vietnam and Jingwan in Taiwan. We manage orders with our POS and track costs and stock with Office ERP, our in-house ERP platform. We aim to operate 300 stores by 2030."
     )
     can_do = "지원 가능 범위" if is_ko else "What Globos Holdings supports"
     search_problem = "계획과 실행의 Gap" if is_ko else "The Gap Between Planning and Execution"
@@ -364,7 +364,6 @@ def render_page(page: dict, lang: str) -> str:
     nav_contact = "문의" if is_ko else "Contact"
     nav_about = "회사소개" if is_ko else "About"
     nav_leaders = "경영진" if is_ko else "Leadership"
-    nav_vision = "비전&미션" if is_ko else "Vision & Mission"
     nav_org = "조직도" if is_ko else "Organization"
     nav_partnership = "로컬 파트너십 안내" if is_ko else "Local Partnership"
     nav_partnership_structure = "파트너십 구조" if is_ko else "Partnership Structure"
@@ -398,9 +397,9 @@ def render_page(page: dict, lang: str) -> str:
     )
     operations_started = "회사 설립" if is_ko else "Company founded"
     now_label = "현재" if is_ko else "Now"
-    stores_label = "운영 점포" if is_ko else "stores"
-    partners_label = "한국 협업" if is_ko else "Korea collaboration"
-    firms_label = "프로젝트" if is_ko else "projects"
+    stores_label = "베트남 점포" if is_ko else "stores in Vietnam"
+    partners_label = "2027년 계획" if is_ko else "2027 plan"
+    firms_label = "한국 브랜드 추가 유치" if is_ko else "additional Korean brands"
     target_label = "2030 목표" if is_ko else "2030 target"
     all_pages = [
         (
@@ -533,7 +532,6 @@ def render_page(page: dict, lang: str) -> str:
                   <a class="nav-trigger" href="{home_href}#leadership">{nav_about}</a>
                   <div class="nav-panel" aria-label="{nav_about} submenu">
                     <a href="{home_href}#leadership">{nav_leaders}</a>
-                    <a href="{home_href}#mission-vision">{nav_vision}</a>
                     <a href="{home_href}#organization">{nav_org}</a>
                   </div>
                 </div>
@@ -616,7 +614,7 @@ def render_page(page: dict, lang: str) -> str:
                       </div>
                       <div class="rounded-sm border border-white/10 bg-white/10 p-4">
                         <p class="text-xs uppercase text-white/45">{partners_label}</p>
-                        <p class="mt-1 font-headline text-3xl font-bold">2</p>
+                        <p class="mt-1 font-headline text-3xl font-bold">7</p>
                         <p class="text-xs text-white/55">{firms_label}</p>
                       </div>
                     </div>
@@ -629,10 +627,9 @@ def render_page(page: dict, lang: str) -> str:
                         <span class="landing-bar block h-full bg-brass"></span>
                       </div>
                     </div>
-                    <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
-                      <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3">ERP</span>
+                    <div class="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+                      <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3">Office ERP</span>
                       <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3" style="animation-delay: .25s">POS</span>
-                      <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3" style="animation-delay: .5s">Delivery</span>
                     </div>
                   </div>
                 </aside>
