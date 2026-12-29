@@ -12,7 +12,12 @@ function setLanguage(lang) {
   for (const a of document.querySelectorAll('a[href*="?lang="]:not([hreflang])')) {
     a.search = '?lang=' + lang;
   }
-  if (form) statusLine.textContent = '';
+  if (form) {
+    statusLine.textContent = '';
+    manual.hidden = true;
+    manual.value = '';
+    form.elements.strategic_intent.setCustomValidity('');
+  }
 }
 
 if (page === 'contact' || page === 'site-map') {
@@ -55,7 +60,12 @@ if (form) {
     if (!body) return;
     const subject = text('글로보스 사업 문의', 'Globos business inquiry');
     statusLine.textContent = text('메일 앱에서 발송을 완료해 주세요.', 'Finish sending in your email app.');
-    location.href = 'mailto:contact@globos.world?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    // Keep the draft and copy action available even if the browser blocks mail handlers.
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.href = 'mailto:contact@globos.world?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    link.click();
   });
   document.querySelector('#copy').addEventListener('click', async () => {
     const body = draft();
