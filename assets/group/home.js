@@ -15,23 +15,6 @@ function step(direction) {
 document.querySelector('#prev').onclick = () => step(-1);
 document.querySelector('#next').onclick = () => step(1);
 
-const menu = document.querySelector('#toggle');
-const nav = document.querySelector('#nav');
-function setMenu(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-}
-menu.onclick = () => setMenu(!nav.classList.contains('open'));
-document.addEventListener('click', e => {
-  if (!menu.contains(e.target)) setMenu(false);
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-
 // Older landing pages deep-link to individual operating topics.
 function revealTopic() {
   const target = document.getElementById(location.hash.slice(1));
@@ -43,3 +26,7 @@ function revealTopic() {
 }
 window.addEventListener('hashchange', revealTopic);
 revealTopic();
+
+for (const link of document.querySelectorAll('a[href="contact.html"], a[href="site-map.html"]')) {
+  link.search = '?lang=' + language;
+}

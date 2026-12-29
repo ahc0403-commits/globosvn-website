@@ -193,6 +193,27 @@ def validate_capability_pages() -> None:
                 fail(f"{path} missing English Vietnam copy")
 
 
+def validate_shared_design() -> None:
+    contact = (ROOT / "contact.html").read_text(encoding="utf-8")
+    for text in ["사업 문의", "Contact us", "Copy inquiry", "내용 복사",
+                 'action="mailto:contact@globos.world"', 'name="executive_email"']:
+        if text not in contact:
+            fail(f"contact.html missing {text}")
+    for path in [ROOT / "contact.html", ROOT / "site-map.html",
+                 *(ROOT / "ko").rglob("*.html"), *(ROOT / "en").rglob("*.html")]:
+        content = path.read_text(encoding="utf-8")
+        for asset in ("home.css", "navigation.js", "inner.css", "inner.js", "globos.png"):
+            if f"assets/group/{asset}" not in content:
+                fail(f"{path} missing shared asset {asset}")
+        for asset in re.findall(r'(?:href|src)="(?:/|(?:[.]{2}/)*)(assets/[^"]+)"', content):
+            if not (ROOT / asset).is_file():
+                fail(f"{path} missing file {asset}")
+        if path.parent != ROOT:
+            lang = path.relative_to(ROOT).parts[0]
+            if f'/contact.html?lang={lang}' not in content:
+                fail(f"{path} missing localized contact link")
+
+
 def validate_vercel() -> None:
     content = (ROOT / "vercel.json").read_text(encoding="utf-8")
     for route in ["/ko/:slug", "/en/:slug", "/ko/capabilities/:slug", "/en/capabilities/:slug"]:
@@ -209,6 +230,7 @@ def main() -> None:
     validate_robots()
     validate_home_links()
     validate_capability_pages()
+    validate_shared_design()
     validate_vercel()
     print(f"Validated {len(SLUGS) * 2} SEO landing pages, {len(CAPABILITY_SLUGS) * 2} capability pages, sitemap, robots, homepage links, and Vercel rewrites")
 

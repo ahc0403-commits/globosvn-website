@@ -1,0 +1,57 @@
+.inner main { margin-inline:var(--edge) }
+html .inner h1 { margin:24px 0; font-size:clamp(36px,4vw,70px); line-height:1.22; letter-spacing:-.055em; text-wrap:balance }
+.inner h2 { margin:15px 0 24px; font-size:clamp(29px,2.8vw,46px) }
+.inner .label { color:#655e52 }
+.inner p { max-width:46ch; line-height:1.86 }
+.inner :is(h1,h2,a,li,summary,p) { overflow-wrap:anywhere }
+.feature,.spread { display:grid; grid-template-columns:42% 1fr; gap:7%; padding-block:clamp(56px,6vw,112px) }
+.feature { align-items:center; min-height:480px }
+.feature p,.inquiry-page>div:first-child p { font-size:clamp(16px,1.2vw,20px) }
+.feature img,.location img { width:100%; height:auto; aspect-ratio:1.42; object-fit:cover }
+.feature .line { margin-top:34px }
+.spread { border-top:1px solid var(--rule) }
+.spread>div { min-width:0 }
+.spread>div:first-child p { max-width:39ch }
+.steps,.routes { list-style:none; margin:0; padding:0; counter-reset:row }
+.steps li,.routes a,.inner summary { display:flex; align-items:baseline; gap:24px; padding:19px 0; font-size:clamp(16px,1.25vw,21px); line-height:1.65 }
+.steps li,.routes li,.inner details { border-bottom:1px solid var(--rule) }
+.steps li:first-child,.routes li:first-child,.inner details:first-child { border-top:1px solid var(--rule) }
+.steps li::before { flex:none; white-space:nowrap; counter-increment:row; content:counter(row,decimal-leading-zero); font:italic 17px Georgia,serif; color:var(--muted) }
+.routes a { justify-content:space-between }
+.routes a::after { content:"→"; font-size:20px }
+.inner details p { max-width:none; margin-bottom:24px }
+.inner abbr { text-decoration:none }
+.inner .page-title { padding:72px 0 40px }
+.inner .inquiry-page { border:0; padding-top:clamp(64px,7vw,120px) }
+.inquiry-page address { display:grid; gap:6px; margin-top:40px; font:clamp(21px,2vw,32px)/1.55 var(--display) }
+.inquiry-page address a { width:fit-content }
+.inquiry-page address a+a { font-size:.78em;color:var(--muted) }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:32px }
+.inner form label { display:block; min-width:0; margin-bottom:32px; font-size:15px }
+.inner input,.inner textarea:not([hidden]) { display:block; width:100%; padding:12px 2px; border:0; border-bottom:1px solid #918b81; border-radius:0; font-family:inherit; font-size:16px; line-height:1.6; background:transparent; color:var(--ink) }
+.inner textarea { resize:vertical }
+.inner form p { max-width:none; font-size:14px }
+.form-actions { display:flex; align-items:center; gap:26px; margin:25px 0 12px }
+.form-actions button:first-child { padding:14px 26px; background:var(--ink); color:var(--paper) }
+.form-actions button:first-child:hover { background:#49453e }
+#copy { text-decoration:underline; text-underline-offset:6px; min-height:44px }
+.location { align-items:center }
+.location img { aspect-ratio:2.1 }
+.inner[data-page=contact] footer { padding-top:0 }
+.inner[data-page=contact] .bottom { margin-top:0; border:0 }
+@media(max-width:800px){
+  .feature,.spread { display:block; padding-block:42px }
+  html .inner h1 { font-size:clamp(32px,8vw,44px); margin:16px 0 20px }
+  .inner h2 { margin:12px 0 22px }
+  .feature .line { margin-top:24px }
+  .feature img,.location img { margin-top:32px; aspect-ratio:1.6 }
+  .spread>div+div { margin-top:28px }
+  .inner .inquiry-page { padding-top:42px }
+  .inquiry-page address { margin-top:20px }
+  .inquiry-page #form { margin-top:36px; padding-top:32px; border-top:1px solid var(--rule) }
+  .fields { gap:18px }
+  .inner form label { margin-bottom:22px }
+  .form-actions { gap:18px; font-size:14px; flex-wrap:wrap }
+  .form-actions button:first-child { padding:13px 18px }
+  .steps li,.routes a,.inner summary { gap:16px; padding:16px 0 }
+}

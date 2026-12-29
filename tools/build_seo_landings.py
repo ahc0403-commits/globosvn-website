@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 from pathlib import Path
-from textwrap import dedent
+from inner_pages import build_inner_pages, render_guide
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,11 +27,11 @@ PAGES = [
         "ko_problem": "계획 단계에서는 베트남 진출 전략, 시장 진출, 컨설팅을 검토합니다. 실행 단계에서는 법인, 인허가, 유통, 운영을 현지에서 누가 연결하고 관리할지가 핵심입니다.",
         "en_problem": "Planning usually begins with Vietnam market-entry strategy, consulting, Korean company examples, and failure cases. Execution depends on who connects company setup, licensing, distribution, and daily operations locally.",
         "keywords": ["베트남 진출", "베트남 시장 진출", "베트남 진출 전략", "베트남 진출 컨설팅", "Vietnam market entry", "Vietnam market entry strategy"],
-        "services_ko": ["우리 브랜드가 베트남에서 팔릴 수 있는지 먼저 정리", "법인 설립, 인허가, 유통, 마케팅, 점포 운영을 한 흐름으로 검토", "ERP, SaaS POS, 배달 앱까지 고려한 운영 방식 설계"],
-        "services_en": ["Clarify market-entry assumptions and execution scope", "Map entity setup, licensing, distribution, marketing, and store operations", "Connect ERP, SaaS POS, and delivery infrastructure into the operating model"],
+        "services_ko": ["우리 브랜드가 베트남에서 팔릴 수 있는지 먼저 정리", "법인 설립, 인허가, 유통, 마케팅, 점포 운영을 한 흐름으로 검토", "Office ERP, POS, 배달 주문까지 고려한 운영 방식 설계"],
+        "services_en": ["Clarify market-entry assumptions and execution scope", "Map entity setup, licensing, distribution, marketing, and store operations", "Connect ERP, POS, and delivery infrastructure into the operating model"],
         "faqs_ko": [
             ["베트남 진출 전 우선 확인 사항", "시장 규모만 볼 것이 아니라 현지에서 누가 운영할지, 법인과 인허가가 어떤 방식으로 맞는지, 유통과 마케팅을 어떻게 시작할지 먼저 확인해야 합니다."],
-            ["Globos Holdings와 단순 컨설팅의 차이", "Globos Holdings는 2025년 설립 이후 베트남에서 실제 점포 운영 기반을 쌓고 있습니다. ERP, POS, 배달 앱 기반까지 함께 보는 현지 운영 파트너입니다."],
+            ["Globos Holdings와 단순 컨설팅의 차이", "Globos Holdings는 2025년 설립 이후 베트남에서 실제 점포 운영 기반을 쌓고 있습니다. Office ERP, POS, 배달 주문 관리까지 함께 보는 현지 운영 파트너입니다."],
             ["적합 업종", "F&B, 프랜차이즈, 뷰티, 리테일, 이커머스, 유통형 브랜드."],
             ["초기 상담 준비 자료", "브랜드 소개, 목표 지역, 제품과 서비스, 예상 투자 범위, 필요한 현지 기능."],
         ],
@@ -253,16 +253,6 @@ def abs_url(lang: str, slug: str) -> str:
     return f"{DOMAIN}{lang_path(lang, slug)}"
 
 
-def object_particle(value: str) -> str:
-    stripped = value.strip()
-    if not stripped:
-        return "을"
-    code = ord(stripped[-1])
-    if 0xAC00 <= code <= 0xD7A3 and (code - 0xAC00) % 28 == 0:
-        return "를"
-    return "을"
-
-
 def render_json_ld(page: dict, lang: str) -> str:
     is_ko = lang == "ko"
     slug = page["slug"]
@@ -311,451 +301,11 @@ def render_json_ld(page: dict, lang: str) -> str:
             "@type": "BreadcrumbList",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Globos Holdings", "item": DOMAIN + "/"},
-                {"@type": "ListItem", "position": 2, "name": "SEO Landing", "item": abs_url(lang, slug)},
+                {"@type": "ListItem", "position": 2, "name": title, "item": abs_url(lang, slug)},
             ],
         },
     ]
     return json.dumps(data, ensure_ascii=False, indent=2)
-
-
-def render_page(page: dict, lang: str) -> str:
-    is_ko = lang == "ko"
-    other = "en" if is_ko else "ko"
-    slug = page["slug"]
-    title = page["ko_title"] if is_ko else page["en_title"]
-    description = page["ko_description"] if is_ko else page["en_description"]
-    h1 = page["ko_h1"] if is_ko else page["en_h1"]
-    intro = page["ko_intro"] if is_ko else page["en_intro"]
-    problem = page["ko_problem"] if is_ko else page["en_problem"]
-    services = page["services_ko"] if is_ko else page["services_en"]
-    faqs = page["faqs_ko"] if is_ko else page["faqs_en"]
-    keywords = page["keywords"]
-    html_lang = "ko" if is_ko else "en"
-    home_href = f"../../index.html?lang={'ko' if is_ko else 'en'}"
-    contact_href = "../../contact.html"
-    lang_label = "English" if is_ko else "한국어"
-    eyebrow = "계획을 실행으로 바꾸는 지점" if is_ko else "From planning to execution"
-    overview_label = "초기 검토 키워드" if is_ko else "Initial review keywords"
-    landing_name = page["ko_title"].split(" | ")[0] if is_ko else page["en_title"].split(" | ")[0]
-    geo_label = "실행 관점 요약" if is_ko else "Execution summary"
-    geo_title = f"{landing_name} 실행 요약" if is_ko else f"{landing_name} execution summary"
-    geo_body = (
-        f"Globos Holdings는 {landing_name}{object_particle(landing_name)} 자료 검토 단계에 머무르게 두지 않고, 베트남 현지에서 바로 확인해야 할 실행 과제로 정리합니다. 법인, 인허가, 유통, 운영, 마케팅, 시스템 중 먼저 풀어야 할 범위를 함께 확인합니다."
-        if is_ko
-        else f"Globos Holdings treats {landing_name} as an execution agenda, not a research note. We map the first operating gap across company setup, licensing, distribution, store operations, marketing, and systems."
-    )
-    proof_label = "운영 실적" if is_ko else "Operating proof"
-    proof_text = (
-        '2025년 법인을 설립한 글로보스는 베트남에서 매장 8개를 운영하고 대만에서 진관을 운영합니다. 자체 POS와 <abbr title="in-house ERP">Office ERP</abbr>로 매장을 관리하며 2030년까지 총 300개 점포 운영을 목표로 합니다.'
-        if is_ko
-        else "Incorporated in 2025, Globos Holdings operates eight stores in Vietnam and Jingwan in Taiwan. We manage orders with our POS and track costs and stock with Office ERP, our in-house ERP platform. We aim to operate 300 stores by 2030."
-    )
-    can_do = "지원 가능 범위" if is_ko else "What Globos Holdings supports"
-    search_problem = "계획과 실행의 Gap" if is_ko else "The Gap Between Planning and Execution"
-    faq_title = "상담 전 주요 질문" if is_ko else "Frequently Asked Questions"
-    cta_title = "현재 준비 상황부터 정리해 드립니다." if is_ko else "Start with the execution gap."
-    cta_body = (
-        "브랜드, 제품군, 목표 지역, 준비 단계, 가장 먼저 풀어야 할 과제를 알려주시면 필요한 실행 범위와 진행 순서를 정리해 드립니다."
-        if is_ko
-        else "Send your brand, product category, target region, current preparation stage, and the first issue to solve. We will map the next execution route."
-    )
-    cta_button = "문의하기" if is_ko else "Contact Globos Holdings"
-    nav_guides = "사이트맵" if is_ko else "Site map"
-    nav_contact = "문의" if is_ko else "Contact"
-    nav_about = "회사소개" if is_ko else "About"
-    nav_leaders = "경영진" if is_ko else "Leadership"
-    nav_org = "조직도" if is_ko else "Organization"
-    nav_partnership = "로컬 파트너십 안내" if is_ko else "Local Partnership"
-    nav_partnership_structure = "파트너십 구조" if is_ko else "Partnership Structure"
-    nav_partnership_reason = "현지 실행 필요성" if is_ko else "Why Local Execution"
-    nav_partnership_infra = "운영 인프라" if is_ko else "Operating Infrastructure"
-    nav_business = "제공가능 비즈니스 영역" if is_ko else "Business Areas"
-    nav_business_franchise = "F&B/화장품/IT 서비스" if is_ko else "F&B, beauty, and IT services"
-    nav_business_legal = "베트남 현지 법률 기반 서비스" if is_ko else "Vietnam legal-based services"
-    nav_business_marketing = "온·오프라인 마케팅 채널/인프라" if is_ko else "Online/offline marketing channels"
-    nav_business_sourcing = "유통·소싱" if is_ko else "Distribution & Sourcing"
-    nav_business_systems = "자체 IT 인프라" if is_ko else "In-house IT infrastructure"
-    nav_record = "운영 실적" if is_ko else "Track Record"
-    nav_record_current = "운영 현황" if is_ko else "Operating Numbers"
-    nav_record_flow = "실행 프로세스" if is_ko else "Execution Flow"
-    nav_record_guides = "베트남 진출 가이드" if is_ko else "Vietnam Entry Guides"
-    nav_consult = "상담 문의" if is_ko else "Consultation"
-    nav_email = "이메일" if is_ko else "Email"
-    related_title = "같이 보면 좋은 페이지" if is_ko else "Related landing pages"
-    flow_title = "일하는 순서" if is_ko else "Execution flow"
-    flow_body = (
-        "시장 검토는 하나의 주제에서 시작되지만, 현지 실행은 법인, 인허가, 유통, 운영, 시스템이 순서대로 맞물려야 합니다."
-        if is_ko
-        else "Market review may begin with one topic, but local execution works only when legal, licensing, distribution, operations, and systems connect in order."
-    )
-    keyword_title = "시장 검토의 출발점" if is_ko else "Where market review begins"
-    dashboard_title = "운영 기반" if is_ko else "Operating base"
-    dashboard_subtitle = (
-        "현재 운영 현황과 2030년 확장 목표를 함께 제시합니다."
-        if is_ko
-        else "Live operating numbers and the 2030 expansion vision shown together."
-    )
-    operations_started = "회사 설립" if is_ko else "Company founded"
-    now_label = "현재" if is_ko else "Now"
-    stores_label = "베트남 점포" if is_ko else "stores in Vietnam"
-    partners_label = "2027년 계획" if is_ko else "2027 plan"
-    firms_label = "한국 브랜드 추가 유치" if is_ko else "additional Korean brands"
-    target_label = "2030 목표" if is_ko else "2030 target"
-    all_pages = [
-        (
-            p["slug"],
-            p["ko_title"].split(" | ")[0] if is_ko else p["en_title"].split(" | ")[0],
-        )
-        for p in PAGES
-        if p["slug"] != slug
-    ][:4]
-    related_links = "\n".join(
-        f'<a class="rounded-sm border border-line bg-white p-4 text-sm font-bold text-ink hover:border-navy" href="../{rel_slug}/">{esc(label)}</a>'
-        for rel_slug, label in all_pages
-    )
-    keyword_tags = "\n".join(
-        f'<li class="rounded-sm border border-line bg-white px-3 py-2 text-sm font-bold text-navy">{esc(keyword)}</li>'
-        for keyword in keywords
-    )
-    service_items = "\n".join(
-        f'<li class="flex gap-3"><span class="material-symbols-outlined mt-1 text-base text-cobalt" aria-hidden="true">check_circle</span><span>{esc(item)}</span></li>'
-        for item in services
-    )
-    flow_cards = "\n".join(
-        f"""
-        <article class="rounded-sm border border-line bg-white p-5">
-          <p class="text-xs font-extrabold uppercase text-cobalt">{idx:02d}</p>
-          <h3 class="mt-3 font-headline text-xl font-bold text-ink">{esc(item)}</h3>
-          <div class="mt-5 h-2 overflow-hidden rounded-sm bg-fog">
-            <span class="landing-bar block h-full bg-brass" style="width: {min(92, 46 + idx * 14)}%"></span>
-          </div>
-        </article>
-        """
-        for idx, item in enumerate(services, 1)
-    )
-    faq_items = "\n".join(
-        f"""
-        <details class="rounded-sm border border-line bg-white p-5">
-          <summary class="cursor-pointer font-headline text-lg font-bold text-ink">{esc(q)}</summary>
-          <p class="mt-4 leading-7 text-slatecopy">{esc(a)}</p>
-        </details>
-        """
-        for q, a in faqs
-    )
-    json_ld = render_json_ld(page, lang)
-    return dedent(
-        f"""\
-        <!DOCTYPE html>
-        <html class="scroll-smooth" lang="{html_lang}">
-        <head>
-          <meta charset="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-          <title>{esc(title)}</title>
-          <meta name="description" content="{esc(description)}" />
-          <meta name="robots" content="index, follow" />
-          <link rel="canonical" href="{abs_url(lang, slug)}" />
-          <link rel="alternate" hreflang="{lang}" href="{abs_url(lang, slug)}" />
-          <link rel="alternate" hreflang="{other}" href="{abs_url(other, slug)}" />
-          <link rel="alternate" hreflang="x-default" href="{abs_url('en', slug)}" />
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content="{esc(title)}" />
-          <meta property="og:description" content="{esc(description)}" />
-          <meta property="og:url" content="{abs_url(lang, slug)}" />
-          <meta property="og:site_name" content="Globos Holdings" />
-          <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-          <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet" />
-          <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-          <link href="../../assets/fonts.css" rel="stylesheet" />
-          <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-          <script>
-            tailwind.config = {{
-              theme: {{
-                extend: {{
-                  colors: {{
-                    ink: '#071a31',
-                    navy: '#002147',
-                    cobalt: '#0b4d8f',
-                    fog: '#f4f6f7',
-                    line: '#d8dde3',
-                    brass: '#c8a45d',
-                    mint: '#5db79e',
-                    slatecopy: '#5c6672'
-                  }},
-                  fontFamily: {{
-                    body: ['Montserrat', 'sans-serif'],
-                    headline: ['Montserrat', 'sans-serif'],
-                    label: ['Montserrat', 'sans-serif'],
-                    korean: ['Pretendard', 'sans-serif']
-                  }},
-                  boxShadow: {{ firm: '0 24px 60px rgba(0, 33, 71, 0.12)' }},
-                  borderRadius: {{ DEFAULT: '0.125rem', sm: '0.125rem' }}
-                }}
-              }}
-            }};
-          </script>
-          <style>
-            :root {{ color-scheme: light; }}
-            * {{ letter-spacing: 0 !important; }}
-            body {{ background: #f4f6f7; color: #071a31; }}
-            .material-symbols-outlined {{ font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24; line-height: 1; }}
-            .landing-bar {{ animation: landingBar 3.8s ease-in-out infinite alternate; transform-origin: left; }}
-            .landing-pulse {{ animation: landingPulse 2.4s ease-in-out infinite; }}
-            .nav-group {{ position: relative; }}
-            .nav-trigger {{ display: inline-flex; align-items: center; border-radius: 0.125rem; padding: 0.625rem 0.5rem; color: #5c6672; transition: color 160ms ease, background-color 160ms ease; }}
-            .nav-trigger:hover, .nav-trigger:focus-visible, .nav-group:focus-within .nav-trigger {{ color: #002147; background: #f4f6f7; outline: none; }}
-            .nav-panel {{ position: absolute; left: 0; top: calc(100% + 0.5rem); z-index: 60; min-width: 230px; border: 1px solid #d8dde3; background: rgba(255,255,255,.98); padding: .5rem; box-shadow: 0 18px 42px rgba(7, 26, 49, .12); opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease; }}
-            .nav-group:hover .nav-panel, .nav-group:focus-within .nav-panel {{ opacity: 1; visibility: visible; transform: translateY(0); }}
-            .nav-panel a {{ display: block; border-radius: 0.125rem; padding: .75rem .85rem; font-size: .8125rem; font-weight: 700; color: #5c6672; white-space: nowrap; }}
-            .nav-panel a:hover, .nav-panel a:focus-visible {{ color: #002147; background: #f4f6f7; outline: none; }}
-            .mobile-menu-button {{ display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 1px solid #d8dde3; background: #fff; color: #002147; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease; }}
-            .mobile-menu-button:hover, .mobile-menu-button:focus-visible {{ border-color: #002147; background: #f4f6f7; transform: translateY(-1px); outline: none; }}
-            .mobile-nav-panel {{ max-height: calc(100dvh - 73px); overflow-y: auto; border-top: 1px solid #d8dde3; background: rgba(255,255,255,.98); box-shadow: 0 20px 60px rgba(7,26,49,.12); }}
-            .mobile-nav-panel[hidden] {{ display: none !important; }}
-            .mobile-nav-panel a {{ display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0f3; padding: .95rem 1.25rem; font-size: .9375rem; font-weight: 800; color: #071a31; }}
-            .mobile-nav-panel a:hover, .mobile-nav-panel a:focus-visible {{ background: #f4f6f7; color: #0b4d8f; outline: none; }}
-            body.mobile-nav-open {{ overflow: hidden; }}
-            @media (min-width: 1024px) {{ .mobile-menu-button, .mobile-nav-panel {{ display: none !important; }} }}
-            @keyframes landingBar {{ from {{ transform: scaleX(.52); opacity: .58; }} to {{ transform: scaleX(1); opacity: 1; }} }}
-            @keyframes landingPulse {{ 0%, 100% {{ opacity: .45; transform: scale(1); }} 50% {{ opacity: 1; transform: scale(1.12); }} }}
-            @media (prefers-reduced-motion: reduce) {{ .landing-bar, .landing-pulse {{ animation: none; }} }}
-          </style>
-          <script type="application/ld+json">
-        {json_ld}
-          </script>
-        </head>
-        <body class="font-body antialiased">
-          <header class="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
-            <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label="Primary navigation">
-              <a class="brand-name font-headline text-xl font-bold text-navy sm:text-2xl" href="{home_href}">Globos Holdings</a>
-              <div class="hidden items-center gap-1 text-sm font-bold text-slatecopy lg:flex">
-                <div class="nav-group">
-                  <a class="nav-trigger" href="{home_href}#leadership">{nav_about}</a>
-                  <div class="nav-panel" aria-label="{nav_about} submenu">
-                    <a href="{home_href}#leadership">{nav_leaders}</a>
-                    <a href="{home_href}#organization">{nav_org}</a>
-                  </div>
-                </div>
-                <div class="nav-group">
-                  <a class="nav-trigger" href="{home_href}#local-partner">{nav_partnership}</a>
-                  <div class="nav-panel" aria-label="{nav_partnership} submenu">
-                    <a href="{home_href}#local-partner">{nav_partnership_structure}</a>
-                    <a href="{home_href}#why-globos">{nav_partnership_reason}</a>
-                    <a href="{home_href}#operating-system">{nav_partnership_infra}</a>
-                  </div>
-                </div>
-                <div class="nav-group">
-                  <a class="nav-trigger" href="{home_href}#capabilities">{nav_business}</a>
-                  <div class="nav-panel" aria-label="{nav_business} submenu">
-                    <a href="../../{lang}/capabilities/franchise-expansion.html">{nav_business_franchise}</a>
-                    <a href="../../{lang}/capabilities/legal-advisory.html">{nav_business_legal}</a>
-                    <a href="../../{lang}/capabilities/marketing-services.html">{nav_business_marketing}</a>
-                    <a href="../../{lang}/capabilities/vietnam-sourcing.html">{nav_business_sourcing}</a>
-                    <a href="../../{lang}/capabilities/it-systems-development.html">{nav_business_systems}</a>
-                  </div>
-                </div>
-                <div class="nav-group">
-                  <a class="nav-trigger text-navy" href="{home_href}#proof">{nav_record}</a>
-                  <div class="nav-panel" aria-label="{nav_record} submenu">
-                    <a href="{home_href}#proof">{nav_record_current}</a>
-                    <a href="{home_href}#execution-flow">{nav_record_flow}</a>
-                    <a href="{home_href}#seo-landings">{nav_record_guides}</a>
-                  </div>
-                </div>
-                <div class="nav-group">
-                  <a class="nav-trigger" href="{contact_href}">{nav_contact}</a>
-                  <div class="nav-panel" aria-label="{nav_contact} submenu">
-                    <a href="{contact_href}">{nav_consult}</a>
-                    <a href="mailto:contact@globos.world?subject=Globos Holdings Website Inquiry">{nav_email}</a>
-                    <a href="../../site-map.html">{nav_guides}</a>
-                  </div>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <a class="rounded-sm border border-line bg-fog px-4 py-2 text-xs font-extrabold text-navy hover:border-navy" href="../../{other}/{slug}/">{lang_label}</a>
-                <button class="mobile-menu-button lg:hidden" type="button" data-mobile-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation">
-                  <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
-                </button>
-              </div>
-            </nav>
-            <div id="mobile-menu" class="mobile-nav-panel lg:hidden" data-mobile-menu hidden>
-              <a href="{home_href}#leadership"><span>{nav_about}</span><span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
-              <a href="{home_href}#local-partner"><span>{nav_partnership}</span><span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
-              <a href="{home_href}#capabilities"><span>{nav_business}</span><span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
-              <a href="{home_href}#proof"><span>{nav_record}</span><span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
-              <a href="{contact_href}"><span>{nav_contact}</span><span class="material-symbols-outlined text-lg" aria-hidden="true">north_east</span></a>
-            </div>
-          </header>
-          <main>
-            <section class="bg-white">
-              <div class="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1fr_410px] lg:px-8 lg:py-24">
-                <div>
-                  <p class="mb-6 text-xs font-extrabold uppercase text-cobalt">{eyebrow}</p>
-                  <h1 class="font-headline text-4xl font-bold leading-tight text-ink md:text-6xl">{esc(h1)}</h1>
-                  <p class="mt-7 max-w-3xl text-lg leading-8 text-slatecopy">{esc(intro)}</p>
-                  <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-                    <a class="primary-action inline-flex items-center justify-center gap-2 rounded-sm bg-navy px-7 py-4 text-sm font-extrabold text-white hover:bg-cobalt" href="{contact_href}">{cta_button}<span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span></a>
-                    <a class="secondary-action inline-flex items-center justify-center gap-2 rounded-sm border border-line bg-white px-7 py-4 text-sm font-extrabold text-navy hover:border-navy" href="{home_href}">Globos Holdings</a>
-                  </div>
-                </div>
-                <aside class="rounded-sm border border-line bg-[#071a31] p-6 text-white shadow-firm">
-                  <p class="text-xs font-extrabold uppercase text-white/50">{dashboard_title}</p>
-                  <h2 class="mt-3 font-headline text-3xl font-bold">{proof_label}</h2>
-                  <p class="mt-3 text-sm leading-7 text-white/65">{dashboard_subtitle}</p>
-                  <div class="mt-6 grid gap-3">
-                    <div class="rounded-sm border border-white/10 bg-white/10 p-4">
-                      <p class="text-xs uppercase text-white/45">2025</p>
-                      <p class="mt-1 font-headline text-2xl font-bold">{operations_started}</p>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                      <div class="rounded-sm border border-white/10 bg-white/10 p-4">
-                        <p class="text-xs uppercase text-white/45">{now_label}</p>
-                        <p class="mt-1 font-headline text-3xl font-bold">8</p>
-                        <p class="text-xs text-white/55">{stores_label}</p>
-                      </div>
-                      <div class="rounded-sm border border-white/10 bg-white/10 p-4">
-                        <p class="text-xs uppercase text-white/45">{partners_label}</p>
-                        <p class="mt-1 font-headline text-3xl font-bold">7</p>
-                        <p class="text-xs text-white/55">{firms_label}</p>
-                      </div>
-                    </div>
-                    <div class="rounded-sm border border-white/10 bg-white/10 p-4">
-                      <div class="flex items-center justify-between gap-3">
-                        <p class="font-bold">{target_label}</p>
-                        <p class="font-headline text-3xl font-bold text-brass">300</p>
-                      </div>
-                      <div class="mt-4 h-2 overflow-hidden rounded-sm bg-white/10">
-                        <span class="landing-bar block h-full bg-brass"></span>
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-center text-xs font-bold">
-                      <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3">Office ERP</span>
-                      <span class="landing-pulse rounded-sm bg-white/10 px-2 py-3" style="animation-delay: .25s">POS</span>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-            </section>
-
-            <section class="border-y border-line bg-fog py-10">
-              <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div class="grid gap-6 lg:grid-cols-[320px_1fr] lg:items-center">
-                  <div>
-                    <p class="text-xs font-extrabold uppercase text-cobalt">{overview_label}</p>
-                    <h2 class="mt-3 font-headline text-3xl font-bold text-ink">{keyword_title}</h2>
-                  </div>
-                  <ul class="flex flex-wrap gap-2">
-                    {keyword_tags}
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="geo-answer" class="bg-white py-12">
-              <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div class="rounded-sm border border-line bg-fog p-6 md:p-8">
-                  <p class="text-xs font-extrabold uppercase text-cobalt">{geo_label}</p>
-                  <h2 class="mt-3 font-headline text-3xl font-bold leading-tight text-ink">{esc(geo_title)}</h2>
-                  <p class="mt-4 max-w-4xl leading-8 text-slatecopy">{esc(geo_body)}</p>
-                </div>
-              </div>
-            </section>
-
-            <section class="border-y border-line bg-fog py-14">
-              <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-2 lg:px-8">
-                <article class="rounded-sm border border-line bg-white p-7">
-                  <h2 class="font-headline text-3xl font-bold text-ink">{search_problem}</h2>
-                  <p class="mt-5 leading-8 text-slatecopy">{esc(problem)}</p>
-                </article>
-                <article class="rounded-sm border border-line bg-white p-7">
-                  <h2 class="font-headline text-3xl font-bold text-ink">{proof_label}</h2>
-                  <p class="mt-5 leading-8 text-slatecopy">{proof_text}</p>
-                </article>
-              </div>
-            </section>
-
-            <section class="bg-white py-14">
-              <div class="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
-                <div>
-                  <h2 class="font-headline text-3xl font-bold text-ink">{can_do}</h2>
-                  <p class="mt-5 leading-8 text-slatecopy">{esc(description)}</p>
-                </div>
-                <ul class="grid gap-4 text-base leading-7 text-slatecopy">
-                  {service_items}
-                </ul>
-              </div>
-            </section>
-
-            <section class="border-y border-line bg-fog py-14">
-              <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <div class="max-w-3xl">
-                  <h2 class="font-headline text-3xl font-bold text-ink">{flow_title}</h2>
-                  <p class="mt-5 leading-8 text-slatecopy">{flow_body}</p>
-                </div>
-                <div class="mt-8 grid gap-4 md:grid-cols-3">
-                  {flow_cards}
-                </div>
-              </div>
-            </section>
-
-            <section class="bg-white py-14">
-              <div class="mx-auto max-w-5xl px-5 lg:px-8">
-                <h2 class="font-headline text-3xl font-bold text-ink">{faq_title}</h2>
-                <div class="mt-8 grid gap-3">
-                  {faq_items}
-                </div>
-              </div>
-            </section>
-
-            <section class="bg-white py-14">
-              <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1fr_1fr] lg:px-8">
-                <div class="rounded-sm border border-line bg-[#071a31] p-8 text-white">
-                  <h2 class="font-headline text-3xl font-bold">{cta_title}</h2>
-                  <p class="mt-4 leading-8 text-white/70">{cta_body}</p>
-                  <a class="primary-action mt-7 inline-flex items-center gap-2 rounded-sm bg-brass px-6 py-4 text-sm font-extrabold text-navy" href="{contact_href}">{cta_button}<span class="material-symbols-outlined text-lg" aria-hidden="true">mail</span></a>
-                </div>
-                <div>
-                  <h2 class="font-headline text-2xl font-bold text-ink">{related_title}</h2>
-                  <div class="mt-5 grid gap-3">
-                    {related_links}
-                  </div>
-                </div>
-              </div>
-            </section>
-          </main>
-          <footer class="border-t border-line bg-white py-10">
-            <div class="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm text-slatecopy lg:flex-row lg:items-center lg:justify-between lg:px-8">
-              <a class="brand-name font-headline text-2xl font-bold text-navy" href="{home_href}">Globos Holdings</a>
-              <div class="flex flex-col gap-2 lg:text-right">
-                <a class="hover:text-navy" href="mailto:{CONTACT_EMAIL}?subject=Globos Holdings Website Inquiry">{CONTACT_EMAIL}</a>
-                <a class="hover:text-navy" href="../../site-map.html">{nav_guides}</a>
-                <p>© 2026 Globos Holdings. All rights reserved.</p>
-              </div>
-            </div>
-          </footer>
-          <script>
-            const mobileToggle = document.querySelector('[data-mobile-toggle]');
-            const mobileMenu = document.querySelector('[data-mobile-menu]');
-            function closeMobileMenu() {{
-              if (!mobileMenu || !mobileToggle) return;
-              mobileMenu.hidden = true;
-              mobileToggle.setAttribute('aria-expanded', 'false');
-              mobileToggle.querySelector('.material-symbols-outlined').textContent = 'menu';
-              document.body.classList.remove('mobile-nav-open');
-            }}
-            mobileToggle?.addEventListener('click', () => {{
-              const willOpen = mobileMenu.hidden;
-              mobileMenu.hidden = !willOpen;
-              mobileToggle.setAttribute('aria-expanded', String(willOpen));
-              mobileToggle.querySelector('.material-symbols-outlined').textContent = willOpen ? 'close' : 'menu';
-              document.body.classList.toggle('mobile-nav-open', willOpen);
-            }});
-            document.querySelectorAll('[data-mobile-menu] a').forEach((link) => link.addEventListener('click', closeMobileMenu));
-            window.addEventListener('resize', () => {{ if (window.innerWidth >= 1024) closeMobileMenu(); }});
-          </script>
-        </body>
-        </html>
-        """
-    )
 
 
 def render_sitemap() -> str:
@@ -791,7 +341,8 @@ def write_pages() -> None:
         for page in PAGES:
             directory = ROOT / lang / page["slug"]
             directory.mkdir(parents=True, exist_ok=True)
-            (directory / "index.html").write_text(render_page(page, lang), encoding="utf-8")
+            (directory / "index.html").write_text(render_guide(page, lang, render_json_ld(page, lang), PAGES), encoding="utf-8")
+    build_inner_pages(PAGES)
     (ROOT / "sitemap.xml").write_text(render_sitemap(), encoding="utf-8")
     (ROOT / "robots.txt").write_text(
         "User-agent: *\nAllow: /\nSitemap: https://www.globos.world/sitemap.xml\n",
@@ -801,4 +352,4 @@ def write_pages() -> None:
 
 if __name__ == "__main__":
     write_pages()
-    print(f"Generated {len(PAGES) * 2} SEO landing pages, sitemap.xml, and robots.txt")
+    print(f"Generated {len(PAGES) * 2} guides, localized services, contact, directory and search files")

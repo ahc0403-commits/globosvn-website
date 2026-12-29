@@ -1,348 +1,52 @@
-<!DOCTYPE html>
+<!doctype html>
 <html class="scroll-smooth" lang="ko">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사이트맵 | Globos Holdings</title>
-  <meta name="description" content="Globos Holdings 주요 메뉴, 회사소개, 로컬 파트너십, 비즈니스 영역, 운영 실적, 문의 페이지 안내." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://www.globos.world/site-map" />
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link href="assets/fonts.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            ink: '#071a31',
-            navy: '#002147',
-            cobalt: '#0b4d8f',
-            fog: '#f4f6f7',
-            line: '#d8dde3',
-            brass: '#c8a45d',
-            mint: '#5db79e',
-            slatecopy: '#5c6672'
-          },
-          fontFamily: {
-            body: ['Montserrat', 'sans-serif'],
-            headline: ['Montserrat', 'sans-serif'],
-            korean: ['Pretendard', 'sans-serif']
-          },
-          boxShadow: {
-            stage: '0 28px 80px rgba(7, 26, 49, 0.14), 0 2px 0 rgba(255, 255, 255, 0.65) inset',
-            lift: '0 18px 42px rgba(7, 26, 49, 0.16), 0 2px 10px rgba(7, 26, 49, 0.05)'
-          },
-          borderRadius: {
-            DEFAULT: '0.125rem',
-            sm: '0.125rem'
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    :root { color-scheme: light; }
-    * { letter-spacing: 0 !important; }
-    body { background: #f4f6f7; color: #071a31; }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .17;
-      background-image: radial-gradient(circle at 1px 1px, rgba(7, 26, 49, .2) 1px, transparent 0);
-      background-size: 18px 18px;
-      mix-blend-mode: multiply;
-      z-index: 60;
-    }
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
-      line-height: 1;
-    }
-    .sitemap-link {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.875rem 0;
-      border-bottom: 1px solid #e6eaee;
-      transition: color 180ms ease, padding-left 180ms ease;
-    }
-    .sitemap-link:hover,
-    .sitemap-link:focus-visible {
-      color: #002147;
-      padding-left: 0.375rem;
-      outline: none;
-    }
-    .sitemap-link:hover .link-en,
-    .sitemap-link:focus-visible .link-en { color: #0b4d8f; }
-    .nav-group { position: relative; }
-    .nav-trigger {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 0.125rem;
-      padding: 0.625rem 0.5rem;
-      color: #5c6672;
-      transition: color 160ms ease, background-color 160ms ease;
-    }
-    .nav-trigger:hover,
-    .nav-trigger:focus-visible,
-    .nav-group:focus-within .nav-trigger {
-      color: #002147;
-      background: #f4f6f7;
-      outline: none;
-    }
-    .nav-panel {
-      position: absolute;
-      left: 0;
-      top: calc(100% + 0.5rem);
-      z-index: 60;
-      min-width: 230px;
-      border: 1px solid #d8dde3;
-      background: rgba(255, 255, 255, 0.98);
-      padding: 0.5rem;
-      box-shadow: 0 18px 42px rgba(7, 26, 49, .12);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(6px);
-      transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
-    }
-    .nav-group:hover .nav-panel,
-    .nav-group:focus-within .nav-panel {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-    .nav-panel a {
-      display: block;
-      border-radius: 0.125rem;
-      padding: 0.75rem 0.85rem;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      color: #5c6672;
-      white-space: nowrap;
-    }
-    .nav-panel a:hover,
-    .nav-panel a:focus-visible {
-      color: #002147;
-      background: #f4f6f7;
-      outline: none;
-    }
-    .quick-link,
-    .primary-action {
-      transition-property: transform, box-shadow, border-color, background-color, color;
-      transition-duration: 220ms;
-      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .quick-link:hover,
-    .quick-link:focus-visible,
-    .primary-action:hover,
-    .primary-action:focus-visible {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 42px rgba(7, 26, 49, .16), 0 2px 10px rgba(7, 26, 49, .05);
-      outline: none;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .sitemap-link, .quick-link, .primary-action { transition: none; }
-    }
-  </style>
+  <meta name="description" content="글로보스의 사업 분야, 브랜드, 베트남 진출 가이드와 문의처를 찾아보세요.">
+  <link rel="canonical" href="https://www.globos.world/site-map">
+  <meta property="og:title" content="사이트맵 | Globos Holdings">
+  <meta property="og:description" content="글로보스의 사업 분야, 브랜드, 베트남 진출 가이드와 문의처를 찾아보세요.">
+  <meta property="og:url" content="https://www.globos.world/site-map">
+  <meta property="og:image" content="https://www.globos.world/assets/group/saigon.webp">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/group/home.css">
+  <link rel="stylesheet" href="assets/group/inner.css">
+  <script defer src="/assets/group/navigation.js"></script>
+  <script defer src="/assets/group/inner.js"></script>
 </head>
-<body class="font-body antialiased">
-  <header class="fixed left-0 top-0 z-50 w-full border-b border-line/70 bg-white/95 backdrop-blur">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8" aria-label="Primary navigation">
-      <a class="brand-name font-headline text-xl font-bold text-navy sm:text-2xl" href="index.html" aria-label="Globos Holdings home">Globos Holdings</a>
-      <div class="hidden items-center gap-1 text-sm font-bold text-slatecopy lg:flex">
-        <div class="nav-group">
-          <a class="nav-trigger" href="index.html#leadership">회사소개</a>
-          <div class="nav-panel" aria-label="회사소개 하위 메뉴">
-            <a href="index.html#leadership">경영진</a>
-            <a href="index.html#organization">조직도</a>
-          </div>
-        </div>
-        <div class="nav-group">
-          <a class="nav-trigger" href="index.html#local-partner">로컬 파트너십 안내</a>
-          <div class="nav-panel" aria-label="로컬 파트너십 하위 메뉴">
-            <a href="index.html#local-partner">파트너십 구조</a>
-            <a href="index.html#why-globos">현지 실행 필요성</a>
-            <a href="index.html#operating-system">운영 인프라</a>
-          </div>
-        </div>
-        <div class="nav-group">
-          <a class="nav-trigger" href="index.html#capabilities">제공가능 비즈니스 영역</a>
-          <div class="nav-panel" aria-label="비즈니스 영역 하위 메뉴">
-            <a href="ko/capabilities/franchise-expansion.html">프랜차이즈·F&B</a>
-            <a href="ko/capabilities/legal-advisory.html">법인·인허가</a>
-            <a href="ko/capabilities/marketing-services.html">쇼피·틱톡샵 마케팅</a>
-            <a href="ko/capabilities/vietnam-sourcing.html">유통·소싱</a>
-            <a href="ko/capabilities/it-systems-development.html">ERP·POS·배달</a>
-          </div>
-        </div>
-        <div class="nav-group">
-          <a class="nav-trigger" href="index.html#proof">운영 실적</a>
-          <div class="nav-panel" aria-label="운영 실적 하위 메뉴">
-            <a href="index.html#proof">운영 현황</a>
-            <a href="index.html#execution-flow">실행 프로세스</a>
-            <a href="index.html#seo-landings">베트남 진출 가이드</a>
-          </div>
-        </div>
-        <div class="nav-group">
-          <a class="nav-trigger text-navy" href="contact.html">문의</a>
-          <div class="nav-panel" aria-label="문의 하위 메뉴">
-            <a href="contact.html">상담 문의</a>
-            <a href="mailto:contact@globos.world?subject=Globos Holdings Website Inquiry">이메일</a>
-            <a href="site-map.html" aria-current="page">사이트맵</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </header>
-
-  <main class="pt-[73px]">
-    <section class="border-b border-line bg-white">
-      <div class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
-        <nav class="mb-8 flex items-center gap-2 text-sm text-slatecopy" aria-label="Breadcrumb">
-          <a class="hover:text-navy" href="index.html">홈</a>
-          <span class="material-symbols-outlined text-base" aria-hidden="true">chevron_right</span>
-          <span class="font-bold text-navy">사이트맵</span>
-        </nav>
-        <p class="mb-6 inline-flex items-center gap-3 text-xs font-extrabold uppercase text-cobalt"><span class="h-px w-10 bg-brass"></span>Site Map</p>
-        <h1 class="font-headline text-5xl font-bold leading-[1.05] text-ink sm:text-6xl">사이트맵</h1>
-      </div>
-    </section>
-
-    <section id="directory" class="bg-white pb-20">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="grid gap-x-14 gap-y-14 lg:grid-cols-2">
-
-          <div>
-            <div class="flex items-baseline gap-4 border-b-2 border-navy pb-4">
-              <span class="font-headline text-sm font-bold text-brass">01</span>
-              <h2 class="font-headline text-2xl font-bold text-ink">회사소개</h2>
-            </div>
-            <ul class="mt-2">
-              <li><a class="sitemap-link text-ink" href="index.html#leadership">경영진</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html#organization">조직도</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="flex items-baseline gap-4 border-b-2 border-navy pb-4">
-              <span class="font-headline text-sm font-bold text-brass">02</span>
-              <h2 class="font-headline text-2xl font-bold text-ink">로컬 파트너십 안내</h2>
-            </div>
-            <ul class="mt-2">
-              <li><a class="sitemap-link text-ink" href="index.html#local-partner">파트너십 구조</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html#why-globos">현지 실행 필요성</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html#operating-system">운영 인프라</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html#execution-flow">실행 프로세스</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="flex items-baseline gap-4 border-b-2 border-navy pb-4">
-              <span class="font-headline text-sm font-bold text-brass">03</span>
-              <h2 class="font-headline text-2xl font-bold text-ink">제공가능 비즈니스 영역</h2>
-            </div>
-            <ul class="mt-2">
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/franchise-expansion.html">프랜차이즈 확장</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/fb-market-entry.html">F&amp;B 브랜드 론칭</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/direct-store-operations.html">직영점 운영 대행</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/legal-advisory.html">법인 설립·인허가</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/beauty-market-entry.html">뷰티·소비재 진출</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/vietnam-sourcing.html">유통·소싱</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/marketing-services.html">쇼피·틱톡샵 마케팅</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/it-systems-development.html">ERP·POS·배달 시스템</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/capabilities/master-brand-acquisition.html">현지 파트너 개발</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="flex items-baseline gap-4 border-b-2 border-navy pb-4">
-              <span class="font-headline text-sm font-bold text-brass">04</span>
-              <h2 class="font-headline text-2xl font-bold text-ink">운영 실적</h2>
-            </div>
-            <ul class="mt-2">
-              <li><a class="sitemap-link text-ink" href="index.html#proof">운영 현황</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html#seo-landings">베트남 진출 가이드</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-market-entry/">베트남 진출 컨설팅</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-company-registration/">베트남 법인 설립</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-cosmetics-registration/">베트남 화장품 인허가</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-ecommerce-entry/">베트남 쇼피·라자다·틱톡샵 입점</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-distribution-logistics/">베트남 유통·통관·물류</a></li>
-              <li><a class="sitemap-link text-ink" href="ko/vietnam-sourcing/">베트남 소싱</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div class="flex items-baseline gap-4 border-b-2 border-navy pb-4">
-              <span class="font-headline text-sm font-bold text-brass">05</span>
-              <h2 class="font-headline text-2xl font-bold text-ink">문의</h2>
-            </div>
-            <ul class="mt-2">
-              <li><a class="sitemap-link text-ink" href="contact.html">상담 문의</a></li>
-              <li><a class="sitemap-link text-ink" href="mailto:contact@globos.world?subject=Globos Holdings Website Inquiry">contact@globos.world</a></li>
-              <li><a class="sitemap-link text-ink" href="index.html">홈</a></li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="entry-problems" class="bg-[#071a31] py-16 text-white">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <div class="grid gap-10 lg:grid-cols-[340px_1fr] lg:items-start">
-          <div>
-            <p class="mb-6 inline-flex items-center gap-3 text-xs font-extrabold uppercase text-brass"><span class="h-px w-10 bg-brass"></span>Quick Start</p>
-            <h2 class="font-headline text-3xl font-bold leading-tight md:text-4xl">상황별 바로가기</h2>
-            <p class="mt-5 text-base leading-8 text-white/62">현재 검토 중인 과제와 가까운 항목을 선택하시면 관련 가이드로 이동합니다.</p>
-          </div>
-          <div class="grid gap-3 md:grid-cols-2">
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm border border-white/12 bg-white/[0.08] p-5" href="ko/vietnam-fnb-franchise-entry/">
-              <span><strong class="block font-headline text-lg font-bold">베트남에 매장을 내고 싶은 프랜차이즈 본사</strong><span class="mt-1 block text-sm text-white/55">F&amp;B 프랜차이즈 진출 가이드</span></span>
-              <span class="material-symbols-outlined text-brass" aria-hidden="true">north_east</span>
-            </a>
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm border border-white/12 bg-white/[0.08] p-5" href="ko/vietnam-cosmetics-registration/">
-              <span><strong class="block font-headline text-lg font-bold">제품 등록이 필요한 화장품·소비재 브랜드</strong><span class="mt-1 block text-sm text-white/55">화장품 인허가 가이드</span></span>
-              <span class="material-symbols-outlined text-brass" aria-hidden="true">north_east</span>
-            </a>
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm border border-white/12 bg-white/[0.08] p-5" href="ko/vietnam-ecommerce-entry/">
-              <span><strong class="block font-headline text-lg font-bold">쇼피·틱톡샵 온라인 판매를 시작하려는 브랜드</strong><span class="mt-1 block text-sm text-white/55">이커머스 입점 가이드</span></span>
-              <span class="material-symbols-outlined text-brass" aria-hidden="true">north_east</span>
-            </a>
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm border border-white/12 bg-white/[0.08] p-5" href="ko/vietnam-company-registration/">
-              <span><strong class="block font-headline text-lg font-bold">법인 설립·인허가부터 필요한 회사</strong><span class="mt-1 block text-sm text-white/55">법인 설립 가이드</span></span>
-              <span class="material-symbols-outlined text-brass" aria-hidden="true">north_east</span>
-            </a>
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm border border-white/12 bg-white/[0.08] p-5" href="ko/vietnam-distribution-logistics/">
-              <span><strong class="block font-headline text-lg font-bold">유통·통관·물류가 막힌 경우</strong><span class="mt-1 block text-sm text-white/55">유통·통관·물류 가이드</span></span>
-              <span class="material-symbols-outlined text-brass" aria-hidden="true">north_east</span>
-            </a>
-            <a class="quick-link flex items-center justify-between gap-4 rounded-sm bg-white p-5 text-ink" href="contact.html">
-              <span><strong class="block font-headline text-lg font-bold text-navy">상담이 필요한 경우</strong><span class="mt-1 block text-sm text-slatecopy">현재 준비 단계와 검토 중인 과제를 전달해 주시면 됩니다</span></span>
-              <span class="material-symbols-outlined text-navy" aria-hidden="true">mail</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="bg-white py-10">
-    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-      <div>
-        <a class="brand-name font-headline text-3xl font-bold text-navy" href="index.html">Globos Holdings</a>
-        <p class="mt-3 max-w-xl text-sm leading-7 text-slatecopy">베트남 진출, 프랜차이즈 확장, 매장 운영, 소싱, 법인·인허가, 쇼피·틱톡샵 판매, ERP, SaaS POS, 배달 인프라.</p>
-      </div>
-      <div class="flex flex-col gap-2 text-sm text-slatecopy lg:text-right">
-        <a class="hover:text-navy" href="mailto:contact@globos.world?subject=Globos Holdings Website Inquiry">contact@globos.world</a>
-        <a class="hover:text-navy" href="contact.html">Contact page</a>
-        <p>© 2026 Globos Holdings. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+<body id="top" class="inner" data-page="site-map">
+<header>
+  <a href="/?lang=ko#top" class="mark"><img src="/assets/group/globos.png" width="550" height="424" alt="Globos Holdings"></a>
+  <nav id="nav"><a href="/?lang=ko#about"><span lang="ko">회사소개</span><span lang="en">About</span></a>
+    <a href="/?lang=ko#brands"><span lang="ko">브랜드</span><span lang="en">Brands</span></a>
+    <a href="/?lang=ko#business"><span lang="ko">사업영역</span><span lang="en">Business</span></a>
+    <a href="/?lang=ko#proof"><span lang="ko">성장 계획</span><span lang="en">Growth</span></a></nav>
+  <div class="actions"><a hreflang="ko" href="?lang=ko">KO</a><a hreflang="en" href="?lang=en">EN</a>
+    <a class="inquiry" href="/contact.html?lang=ko"><span lang="ko">제휴 문의</span><span lang="en">Contact</span> <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <button id="toggle" aria-expanded="false" aria-controls="nav"><span lang="ko">메뉴</span><span lang="en">Menu</span></button>
+  </div>
+</header>
+<main>
+<div class="page-title"><div class="label">Globos Holdings</div><h1><span lang="ko">사이트맵</span><span lang="en">Site map</span></h1></div>  <section class="spread">
+    <div><div class="label">Group</div><h2><span lang="ko">그룹 소개</span><span lang="en">Our group</span></h2></div>
+    <div><ul class="routes"><li><a href="/?lang=ko#about"><span lang="ko">회사소개</span><span lang="en">About</span></a></li><li><a href="/?lang=ko#brands"><span lang="ko">브랜드</span><span lang="en">Brands</span></a></li><li><a href="/?lang=ko#local-partner"><span lang="ko">로컬 파트너십 안내</span><span lang="en">Local partnerships</span></a></li><li><a href="/?lang=ko#business"><span lang="ko">제공가능 비즈니스 영역</span><span lang="en">Business areas</span></a></li><li><a href="/?lang=ko#proof"><span lang="ko">운영 실적 및 성장 계획</span><span lang="en">Operations and growth</span></a></li><li><a href="/?lang=ko#leadership"><span lang="ko">경영진</span><span lang="en">Leadership</span></a></li><li><a href="/contact.html?lang=ko"><span lang="ko">사업 문의</span><span lang="en">Contact</span></a></li></ul></div>
+  </section>  <section class="spread">
+    <div><div class="label">Services</div><h2><span id="directory"><span lang="ko">서비스</span><span lang="en">Services</span></span></h2></div>
+    <div><div lang="ko"><ul class="routes"><li><a href="/ko/capabilities/franchise-expansion.html">베트남 프랜차이즈 확장</a></li><li><a href="/ko/capabilities/fb-market-entry.html">외식 브랜드 출시</a></li><li><a href="/ko/capabilities/direct-store-operations.html">직영점 운영 대행</a></li><li><a href="/ko/capabilities/legal-advisory.html">법인 설립·인허가 자문</a></li><li><a href="/ko/capabilities/it-systems-development.html">POS와 Office ERP</a></li><li><a href="/ko/capabilities/it-market-entry.html">베트남 시장 진출</a></li><li><a href="/ko/capabilities/beauty-market-entry.html">뷰티·소비재 시장 진출</a></li><li><a href="/ko/capabilities/vietnam-sourcing.html">베트남 소싱·공급망</a></li><li><a href="/ko/capabilities/marketing-services.html">틱톡·쇼피 마케팅 운영</a></li><li><a href="/ko/capabilities/master-brand-acquisition.html">파트너·브랜드 개발</a></li></ul></div><div lang="en"><ul class="routes"><li><a href="/en/capabilities/franchise-expansion.html">Franchise Expansion in Vietnam</a></li><li><a href="/en/capabilities/fb-market-entry.html">F&amp;B Brand Launch in Vietnam</a></li><li><a href="/en/capabilities/direct-store-operations.html">Direct Store Operations</a></li><li><a href="/en/capabilities/legal-advisory.html">Legal and Licensing Advisory</a></li><li><a href="/en/capabilities/it-systems-development.html">POS and Office ERP</a></li><li><a href="/en/capabilities/it-market-entry.html">Vietnam Market Entry</a></li><li><a href="/en/capabilities/beauty-market-entry.html">Beauty and Consumer Goods Market Entry</a></li><li><a href="/en/capabilities/vietnam-sourcing.html">Vietnam Sourcing and Supply Chain</a></li><li><a href="/en/capabilities/marketing-services.html">TikTok and Shopee Marketing Operations</a></li><li><a href="/en/capabilities/master-brand-acquisition.html">Partner and Brand Development</a></li></ul></div></div>
+  </section>  <section class="spread">
+    <div><div class="label">Vietnam guides</div><h2><span id="entry-problems"><span lang="ko">상황별 바로가기</span><span lang="en">Market guides</span></span></h2></div>
+    <div><div lang="ko"><ul class="routes"><li><a href="/ko/vietnam-market-entry/">베트남 진출 컨설팅</a></li><li><a href="/ko/vietnam-company-registration/">베트남 법인 설립</a></li><li><a href="/ko/vietnam-cosmetics-registration/">베트남 화장품 인허가</a></li><li><a href="/ko/vietnam-fnb-franchise-entry/">베트남 식당 창업과 F&amp;B 프랜차이즈 진출</a></li><li><a href="/ko/vietnam-ecommerce-entry/">베트남 쇼피 라자다 틱톡샵 진출</a></li><li><a href="/ko/vietnam-tiktok-shopee-marketing/">베트남 틱톡 쇼피 마케팅</a></li><li><a href="/ko/vietnam-distribution-logistics/">베트남 유통 통관 물류</a></li><li><a href="/ko/vietnam-sourcing/">베트남 소싱</a></li></ul></div><div lang="en"><ul class="routes"><li><a href="/en/vietnam-market-entry/">Vietnam Market Entry Consulting</a></li><li><a href="/en/vietnam-company-registration/">Vietnam Company Registration</a></li><li><a href="/en/vietnam-cosmetics-registration/">Vietnam Cosmetics Registration</a></li><li><a href="/en/vietnam-fnb-franchise-entry/">Vietnam F&amp;B Franchise Entry</a></li><li><a href="/en/vietnam-ecommerce-entry/">Vietnam Ecommerce Entry</a></li><li><a href="/en/vietnam-tiktok-shopee-marketing/">Vietnam TikTok and Shopee Marketing</a></li><li><a href="/en/vietnam-distribution-logistics/">Vietnam Distribution, Customs, and Logistics</a></li><li><a href="/en/vietnam-sourcing/">Vietnam Sourcing</a></li></ul></div></div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="label">Partnerships</div>
+  <h2><span lang="ko">글로보스와 함께하기</span><span lang="en">Partner with Globos</span></h2>
+  <div class="contact"><a href="mailto:contact@globos.world">contact@globos.world <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a href="/contact.html?lang=ko"><span lang="ko">사업 문의</span><span lang="en">Business inquiry</span> <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a></div>
+  <div class="bottom">© Globos Holdings <a href="/site-map.html?lang=ko"><span lang="ko">사이트맵</span><span lang="en">Site map</span></a><a href="#top">Top ↑</a></div>
+</footer>
 </body>
 </html>

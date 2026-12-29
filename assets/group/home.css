@@ -1,4 +1,3 @@
-@font-face{font-family:Han;src:url('../fonts/SourceHanSerifKR-EN.woff2') format('woff2');font-weight:250 900;font-display:swap}
 *{box-sizing:border-box}
 html{--paper:#fdfcf9;--ink:#211f1c;--muted:#625f59;--rule:#d5d1c9;--edge:max(5vw,(100vw - 1560px)/2);--display:Georgia,Han,serif;scroll-padding-top:20px}
 html[lang=ko] [lang=en],html[lang=en] [lang=ko],[hidden],#toggle{display:none}

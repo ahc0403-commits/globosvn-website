@@ -2,3 +2,5 @@
 build.py
 *.png
 .vercel
+
+__pycache__/

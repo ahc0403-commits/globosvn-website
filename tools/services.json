@@ -1,0 +1,582 @@
+[
+  {
+    "slug": "franchise-expansion",
+    "ko": {
+      "title": "베트남 프랜차이즈 확장",
+      "eyebrow": "Franchise Expansion",
+      "meta": "베트남 프랜차이즈 진출, 운영자 통제, 매장 오픈, 다점포 확장 구조를 설계하는 Globos Holdings 실행 영역.",
+      "lead": "베트남 첫 매장의 입지와 운영 파트너를 검토합니다. 본사와 현지 팀의 역할을 정하고 다음 매장을 열 때 참고할 매출과 비용 기준을 마련합니다.",
+      "bestFor": [
+        "베트남에 첫 매장을 준비하는 프랜차이즈 본사",
+        "현지 운영자나 마스터 파트너 구조가 필요한 브랜드",
+        "가맹 계약보다 실제 운영 통제가 더 걱정되는 회사",
+        "다점포 확장 기준을 처음부터 잡고 싶은 팀"
+      ],
+      "scope": [
+        "시장성과 상권 기준 검토",
+        "마스터 운영권·파트너 구조 설계",
+        "오픈 순서, 교육, SOP, POS 기준 정리",
+        "다점포 확장 로드맵과 리포팅 체계"
+      ],
+      "flow": [
+        "브랜드와 메뉴 구조 검토",
+        "현지 운영 방식과 법적 구조 정리",
+        "1호점 오픈 기준과 운영 루틴 설계",
+        "성과 지표 확인 후 확장 순서 결정"
+      ],
+      "proof": "Globos Holdings는 베트남에서 8개 점포를 운영하며 매장, 인력, POS, 배달, 정산 루틴을 직접 다루고 있습니다."
+    },
+    "en": {
+      "title": "Franchise Expansion in Vietnam",
+      "eyebrow": "Franchise Expansion",
+      "meta": "Vietnam franchise expansion, operator control, store launch, and multi-unit operating structure by Globos Holdings.",
+      "lead": "We help select a site and operating partner for your first store in Vietnam. Together we define responsibilities and the sales and cost targets for opening the next location.",
+      "bestFor": [
+        "Franchise headquarters preparing a first Vietnam location",
+        "Brands needing a local operator or master partner structure",
+        "Teams concerned about field control after contract signing",
+        "Companies that want multi-store governance from day one"
+      ],
+      "scope": [
+        "Market fit and trade-area criteria",
+        "Master operating rights and partner structure",
+        "Launch sequence, training, SOP, and POS standards",
+        "Expansion roadmap and reporting cadence"
+      ],
+      "flow": [
+        "Review brand and menu architecture",
+        "Define local operating and legal structure",
+        "Design first-store launch standards and routines",
+        "Validate metrics before multi-store expansion"
+      ],
+      "proof": "Globos Holdings operates 8 stores in Vietnam and manages the daily routines behind staffing, POS, delivery, settlement, and reporting."
+    },
+    "related": [
+      "direct-store-operations",
+      "fb-market-entry",
+      "legal-advisory"
+    ]
+  },
+  {
+    "slug": "fb-market-entry",
+    "ko": {
+      "title": "외식 브랜드 출시",
+      "eyebrow": "F&B Brand Launch",
+      "meta": "베트남 식당, 카페, 한식당, F&B 프랜차이즈 진출을 위한 매장 오픈과 운영 실행 지원.",
+      "lead": "현지 식재료로 메뉴를 시험하고 조리법과 서비스 기준을 정합니다. 주방 동선부터 직원 교육까지 베트남 매장의 첫 영업일을 준비합니다.",
+      "bestFor": [
+        "식당·카페·한식 브랜드의 베트남 진출",
+        "현지 식자재와 공급처가 필요한 브랜드",
+        "배달 앱과 매장 운영을 같이 준비하는 팀",
+        "오픈 후 품질 유지가 걱정되는 본사"
+      ],
+      "scope": [
+        "메뉴와 가격 현지화",
+        "식자재·공급처·물류 구조",
+        "매장 오픈 체크리스트와 교육",
+        "POS, 배달, 품질 리포팅 기준"
+      ],
+      "flow": [
+        "브랜드와 메뉴 적합성 검토",
+        "입지와 공급망 기준 수립",
+        "오픈 준비, 인력 교육, 운영 테스트",
+        "매출·원가·품질 리포트로 안정화"
+      ],
+      "proof": "직영점 운영 경험을 기반으로 F&B 매장의 매출, 원가, 인력, 배달 흐름을 한 화면에서 관리하는 구조를 갖추고 있습니다."
+    },
+    "en": {
+      "title": "F&B Brand Launch in Vietnam",
+      "eyebrow": "F&B Brand Launch",
+      "meta": "Store opening and operating execution for restaurants, cafes, Korean food brands, and F&B franchises entering Vietnam.",
+      "lead": "We test recipes with local ingredients and prepare your kitchen layout, training and service standards for opening day in Vietnam.",
+      "bestFor": [
+        "Restaurant, cafe, and Korean food brands entering Vietnam",
+        "Brands needing local ingredients and suppliers",
+        "Teams preparing store operations and delivery together",
+        "Headquarters worried about quality after opening"
+      ],
+      "scope": [
+        "Menu and price localization",
+        "Ingredients, suppliers, and logistics structure",
+        "Store opening checklist and staff training",
+        "POS, delivery, and quality reporting standards"
+      ],
+      "flow": [
+        "Review brand and menu fit",
+        "Set location and supply criteria",
+        "Prepare opening, train staff, test operations",
+        "Stabilize with sales, cost, and quality reporting"
+      ],
+      "proof": "Our own store operations provide the basis for managing F&B revenue, cost, staffing, delivery, and quality in one operating view."
+    },
+    "related": [
+      "franchise-expansion",
+      "direct-store-operations",
+      "marketing-services"
+    ]
+  },
+  {
+    "slug": "direct-store-operations",
+    "ko": {
+      "title": "직영점 운영 대행",
+      "eyebrow": "Direct Store Operations",
+      "meta": "베트남 직영점 운영, 인력, SOP, POS, 원가, 배달, 매장 리포팅을 관리하는 운영 대행 서비스.",
+      "lead": "베트남 매장의 직원 교육과 재고, 매출 정산을 관리합니다. 본사와 운영 결과를 정기적으로 검토하고 매장별 개선 사항을 실행합니다.",
+      "bestFor": [
+        "베트남 현지 매장을 직접 관리하기 어려운 본사",
+        "매장 리포트와 손익 관리를 원하는 브랜드",
+        "현장 인력과 품질 기준을 잡아야 하는 팀",
+        "운영 안정화 후 확장을 검토하는 회사"
+      ],
+      "scope": [
+        "점포 운영 관리와 인력 루틴",
+        "SOP, 서비스, 품질 점검",
+        "매출, 원가, 재고, 인건비 리포팅",
+        "배달 채널과 정산 관리"
+      ],
+      "flow": [
+        "현재 매장 상태 진단",
+        "운영 기준과 리포트 형식 합의",
+        "현장 루틴 적용과 개선",
+        "성과 지표 기반 확장 여부 판단"
+      ],
+      "proof": "8개 운영 점포를 통해 실제 매장 리듬, 이슈 대응, 원가 관리, 리포팅 구조를 검증하고 있습니다."
+    },
+    "en": {
+      "title": "Direct Store Operations",
+      "eyebrow": "Direct Store Operations",
+      "meta": "Vietnam store operation management covering staffing, SOP, POS, costs, delivery, and performance reporting.",
+      "lead": "We manage staffing, inventory and daily reconciliation for stores in Vietnam. We review performance with headquarters and make changes at each location.",
+      "bestFor": [
+        "Headquarters unable to manage Vietnam stores directly",
+        "Brands needing store reporting and P&L visibility",
+        "Teams setting staff and quality standards",
+        "Companies stabilizing operations before expansion"
+      ],
+      "scope": [
+        "Store management and staff routines",
+        "SOP, service, and quality checks",
+        "Sales, cost, inventory, and labor reporting",
+        "Delivery channel and settlement management"
+      ],
+      "flow": [
+        "Diagnose current store condition",
+        "Align operating standards and report format",
+        "Apply routines and improve field execution",
+        "Decide expansion based on performance indicators"
+      ],
+      "proof": "Our 8 operating stores validate the daily rhythm, issue handling, cost control, and reporting structure required in Vietnam."
+    },
+    "related": [
+      "it-systems-development",
+      "fb-market-entry",
+      "franchise-expansion"
+    ]
+  },
+  {
+    "slug": "legal-advisory",
+    "ko": {
+      "title": "법인 설립·인허가 자문",
+      "eyebrow": "Legal & Licensing",
+      "meta": "베트남 법인 설립, 사업자등록, 투자허가, 제품등록, 계약 구조, 현지 전문가 조율 지원.",
+      "lead": "베트남에서 계획한 영업 활동을 기준으로 법인 형태와 필요한 허가를 확인합니다. 현지 전문가와 함께 계약과 개업 준비 순서를 정리합니다.",
+      "bestFor": [
+        "베트남 법인 설립 경로가 불명확한 회사",
+        "제품등록, 영업허가, 투자허가가 필요한 브랜드",
+        "계약과 현지 운영 구조를 함께 봐야 하는 본사",
+        "전문가 조율을 내부에서 하기 어려운 팀"
+      ],
+      "scope": [
+        "법인 형태와 투자 구조 검토",
+        "사업자등록, 허가, 제품등록 일정 관리",
+        "계약, 파트너, 운영 책임 구조 정리",
+        "현지 법률·회계·행정 전문가 조율"
+      ],
+      "flow": [
+        "사업 모델과 필요한 허가 확인",
+        "법인·계약·제품등록 경로 설계",
+        "전문가와 서류 진행 관리",
+        "운영 시작 전 리스크 점검"
+      ],
+      "proof": "법인과 인허가를 운영과 분리하지 않고, 매장·유통·이커머스 실행 순서 안에서 검토합니다."
+    },
+    "en": {
+      "title": "Legal and Licensing Advisory",
+      "eyebrow": "Legal & Licensing",
+      "meta": "Vietnam entity setup, business registration, investment permits, product registration, contract structure, and local professional coordination.",
+      "lead": "We identify the entity type and permits your business needs in Vietnam and coordinate contract reviews and opening preparations with local specialists.",
+      "bestFor": [
+        "Companies unclear about Vietnam entity setup",
+        "Brands needing product registration, business permits, or investment permits",
+        "Headquarters reviewing contracts and local operating structure together",
+        "Teams needing coordination across local professionals"
+      ],
+      "scope": [
+        "Entity type and investment structure review",
+        "Business registration, permits, and product registration schedule",
+        "Contract, partner, and operating responsibility structure",
+        "Coordination with legal, accounting, and administrative specialists"
+      ],
+      "flow": [
+        "Confirm business model and permits required",
+        "Design entity, contract, and registration route",
+        "Coordinate professionals and filing process",
+        "Check operating risk before launch"
+      ],
+      "proof": "We review legal and licensing work inside the operating sequence for stores, distribution, and ecommerce, not as a separate document exercise."
+    },
+    "related": [
+      "it-market-entry",
+      "beauty-market-entry",
+      "vietnam-sourcing"
+    ]
+  },
+  {
+    "slug": "it-systems-development",
+    "ko": {
+      "title": "POS와 Office ERP",
+      "eyebrow": "Store Systems",
+      "meta": "베트남 매장의 주문·결제와 원가·재고 관리를 위한 자체 POS와 Office ERP.",
+      "lead": "매장 주문과 결제는 POS에서, 매출과 원가·재고는 Office ERP에서 관리합니다. 본사와 베트남 현장이 같은 기준으로 영업 결과를 확인합니다.",
+      "bestFor": [
+        "매장 수 증가에 맞춰 시스템이 필요한 브랜드",
+        "POS, ERP, 배달 주문, 정산이 분리된 회사",
+        "본사에서 베트남 매장 숫자를 보고 싶은 팀",
+        "프랜차이즈 확장을 준비하는 운영 조직"
+      ],
+      "scope": [
+        "POS 운영 기준",
+        "ERP 기반 매출·재고·원가 관리",
+        "배달 주문과 정산 흐름 연결",
+        "대시보드와 리포팅 구조"
+      ],
+      "flow": [
+        "현재 운영 데이터 확인",
+        "POS·ERP·배달 연결 범위 정의",
+        "매장별 입력·정산 루틴 적용",
+        "본사 리포트와 확장 지표 운영"
+      ],
+      "proof": "글로보스는 자체 개발한 POS와 Office ERP를 사용해 매장별 주문, 매출, 원가와 재고를 관리합니다."
+    },
+    "en": {
+      "title": "POS and Office ERP",
+      "eyebrow": "Store Systems",
+      "meta": "In-house POS and Office ERP for orders, payments, inventory and reporting in Vietnam.",
+      "lead": "Our POS handles orders and payments. Office ERP tracks sales, costs and inventory so headquarters and teams in Vietnam can review the same figures.",
+      "bestFor": [
+        "Brands needing systems as store count grows",
+        "Companies with disconnected POS, ERP, delivery, and settlement flows",
+        "Headquarters requiring visibility into Vietnam store numbers",
+        "Operations teams preparing franchise expansion"
+      ],
+      "scope": [
+        "POS operating standards",
+        "ERP-based sales, inventory, and cost management",
+        "Delivery order and settlement connection",
+        "Dashboard and reporting structure"
+      ],
+      "flow": [
+        "Audit current operating data",
+        "Define POS, ERP, and delivery connection scope",
+        "Apply store-level input and settlement routines",
+        "Operate headquarters reporting and expansion metrics"
+      ],
+      "proof": "Globos uses its own POS and Office ERP to track orders, sales, costs and stock across stores."
+    },
+    "related": [
+      "direct-store-operations",
+      "franchise-expansion",
+      "marketing-services"
+    ]
+  },
+  {
+    "slug": "it-market-entry",
+    "ko": {
+      "title": "베트남 시장 진출",
+      "eyebrow": "Vietnam Market Entry",
+      "meta": "베트남 시장 진출, 법인 설립, 인허가, 유통, 운영, 마케팅, 시스템까지 한 번에 정리하는 실행 경로.",
+      "lead": "베트남에서 판매할 제품과 고객층을 바탕으로 진출 방식을 검토합니다. 법인 설립부터 판매 채널 선정까지 현지 파트너와 실행 순서를 정합니다.",
+      "bestFor": [
+        "베트남 진출 여부를 처음 검토하는 브랜드",
+        "사업 모델은 있지만 현지 실행 순서가 없는 회사",
+        "법인, 유통, 매장, 온라인 판매를 같이 봐야 하는 팀",
+        "투자 전 실행 리스크를 확인하고 싶은 본사"
+      ],
+      "scope": [
+        "시장 진입 경로와 우선순위 정리",
+        "법인·인허가·유통·운영 연결",
+        "현지 파트너와 실행 일정 관리",
+        "초기 운영 지표와 확장 가능성 검토"
+      ],
+      "flow": [
+        "브랜드와 제품군 진단",
+        "진입 방식과 필수 허가 확인",
+        "운영·유통·판매 채널 설계",
+        "초기 실행 범위와 예산 정리"
+      ],
+      "proof": "글로보스는 베트남 매장 8개와 대만 진관을 운영한 경험을 바탕으로 현지 사업 계획을 검토합니다."
+    },
+    "en": {
+      "title": "Vietnam Market Entry",
+      "eyebrow": "Vietnam Market Entry",
+      "meta": "Vietnam market entry route covering entity setup, licensing, distribution, operations, marketing, and systems.",
+      "lead": "We assess how to enter Vietnam based on your products and customers. We plan each step with local partners, from setting up a company to choosing sales channels.",
+      "bestFor": [
+        "Brands evaluating Vietnam for the first time",
+        "Companies with a business model but no local execution sequence",
+        "Teams that need entity, distribution, store, and online sales reviewed together",
+        "Headquarters checking execution risk before investment"
+      ],
+      "scope": [
+        "Market-entry route and priority setting",
+        "Entity, licensing, distribution, and operations connection",
+        "Local partner and execution schedule management",
+        "Initial operating metrics and scale potential review"
+      ],
+      "flow": [
+        "Diagnose brand and product category",
+        "Confirm entry mode and required permits",
+        "Design operations, distribution, and sales channels",
+        "Define initial scope and budget"
+      ],
+      "proof": "We draw on our experience operating eight stores in Vietnam and Jingwan in Taiwan."
+    },
+    "related": [
+      "legal-advisory",
+      "vietnam-sourcing",
+      "marketing-services"
+    ]
+  },
+  {
+    "slug": "beauty-market-entry",
+    "ko": {
+      "title": "뷰티·소비재 시장 진출",
+      "eyebrow": "Beauty Market Entry",
+      "meta": "베트남 화장품, 뷰티, 소비재 브랜드의 제품등록, 라벨링, 통관, 유통, 쇼피·틱톡샵 판매 실행.",
+      "lead": "베트남에서 판매할 제품의 등록 요건을 확인하고 통관과 유통을 준비합니다. 쇼피와 틱톡샵에서 고객을 만날 콘텐츠와 판매 계획도 함께 세웁니다.",
+      "bestFor": [
+        "화장품·뷰티·소비재를 베트남에 수출하려는 브랜드",
+        "제품등록 이후 판매 채널이 필요한 회사",
+        "쇼피와 틱톡샵 운영을 같이 준비하는 팀",
+        "유통사와 온라인 판매를 동시에 검토하는 본사"
+      ],
+      "scope": [
+        "제품등록, 라벨링, 통관 일정",
+        "유통사, 리테일, 온라인 채널 검토",
+        "쇼피·틱톡샵 입점과 운영",
+        "콘텐츠, 광고, 판매 전환 루틴"
+      ],
+      "flow": [
+        "제품군과 규제 요건 확인",
+        "등록·라벨링·통관 경로 정리",
+        "채널별 판매 구조 설계",
+        "마케팅과 정산 루틴 운영"
+      ],
+      "proof": "인허가와 판매 채널을 분리하지 않고, 등록 이후 실제 판매까지 이어지는 운영 경로로 설계합니다."
+    },
+    "en": {
+      "title": "Beauty and Consumer Goods Market Entry",
+      "eyebrow": "Beauty Market Entry",
+      "meta": "Vietnam market entry for cosmetics, beauty, and consumer brands covering registration, labeling, customs, distribution, Shopee, and TikTok Shop.",
+      "lead": "We review product registration, customs and distribution in Vietnam, then plan content and sales for Shopee and TikTok Shop.",
+      "bestFor": [
+        "Cosmetics, beauty, and consumer brands exporting to Vietnam",
+        "Companies needing sales channels after product registration",
+        "Teams preparing Shopee and TikTok Shop operations",
+        "Headquarters reviewing distributors and online sales together"
+      ],
+      "scope": [
+        "Product registration, labeling, and customs schedule",
+        "Distributor, retail, and online channel review",
+        "Shopee and TikTok Shop setup and operation",
+        "Content, ads, and sales conversion routines"
+      ],
+      "flow": [
+        "Confirm product category and regulatory requirements",
+        "Map registration, labeling, and customs route",
+        "Design sales structure by channel",
+        "Operate marketing and settlement routines"
+      ],
+      "proof": "We design the route from registration to actual sales, connecting licensing, distribution, ecommerce, and marketing as one process."
+    },
+    "related": [
+      "legal-advisory",
+      "marketing-services",
+      "vietnam-sourcing"
+    ]
+  },
+  {
+    "slug": "vietnam-sourcing",
+    "ko": {
+      "title": "베트남 소싱·공급망",
+      "eyebrow": "Vietnam Sourcing",
+      "meta": "베트남 소싱, 공급처 개발, 식자재, 제조, 통관, 물류, 창고, 유통 연결 지원.",
+      "lead": "베트남 공급처를 찾고 샘플과 품질 기준을 확인합니다. 가격과 납기, 통관 및 보관 조건을 비교해 정기 공급 가능성을 검토합니다.",
+      "bestFor": [
+        "베트남 현지 공급처가 필요한 브랜드",
+        "식자재, 제조, 물류 구조를 찾아야 하는 F&B 회사",
+        "유통·통관·창고를 같이 검토하는 팀",
+        "기존 공급망을 베트남으로 확장하려는 본사"
+      ],
+      "scope": [
+        "공급처 발굴과 조건 검토",
+        "품질, 가격, MOQ, 납기 확인",
+        "통관, 창고, 물류 연결",
+        "유통사와 판매 채널 연계"
+      ],
+      "flow": [
+        "품목과 품질 기준 정의",
+        "후보 공급처 검토와 조건 협의",
+        "샘플·가격·물류 가능성 확인",
+        "운영 루틴과 리스크 관리"
+      ],
+      "proof": "매장 운영과 유통 경험을 바탕으로 공급처를 실제 판매·운영 흐름 안에서 검토합니다."
+    },
+    "en": {
+      "title": "Vietnam Sourcing and Supply Chain",
+      "eyebrow": "Vietnam Sourcing",
+      "meta": "Vietnam sourcing, supplier development, ingredients, manufacturing, customs, logistics, warehousing, and distribution connection.",
+      "lead": "We identify suppliers in Vietnam, review samples and compare pricing, lead times, customs requirements and storage conditions for repeat orders.",
+      "bestFor": [
+        "Brands needing Vietnam-based suppliers",
+        "F&B companies sourcing ingredients, manufacturing, or logistics",
+        "Teams reviewing distribution, customs, and warehousing together",
+        "Headquarters expanding supply chains into Vietnam"
+      ],
+      "scope": [
+        "Supplier discovery and condition review",
+        "Quality, price, MOQ, and lead-time check",
+        "Customs, warehouse, and logistics connection",
+        "Distributor and sales-channel linkage"
+      ],
+      "flow": [
+        "Define item and quality standards",
+        "Review supplier candidates and negotiate terms",
+        "Confirm sample, price, and logistics feasibility",
+        "Manage operating routine and risk"
+      ],
+      "proof": "We review suppliers inside the actual sales and operating flow, backed by store operations and local distribution experience."
+    },
+    "related": [
+      "legal-advisory",
+      "fb-market-entry",
+      "direct-store-operations"
+    ]
+  },
+  {
+    "slug": "marketing-services",
+    "ko": {
+      "title": "틱톡·쇼피 마케팅 운영",
+      "eyebrow": "Marketing & Ecommerce",
+      "meta": "베트남 틱톡 마케팅, 쇼피 마케팅, 인플루언서, 라이브커머스, 콘텐츠, 광고, 판매 전환 운영.",
+      "lead": "베트남 현지 팀이 콘텐츠와 광고, 라이브 방송을 기획합니다. 주문과 정산 내역을 바탕으로 다음 캠페인에서 집중할 상품과 채널을 선정합니다.",
+      "bestFor": [
+        "쇼피·틱톡샵 판매를 시작하는 브랜드",
+        "현지 콘텐츠와 인플루언서 운영이 필요한 회사",
+        "광고보다 판매 전환이 중요한 팀",
+        "온라인 판매와 오프라인 유통을 같이 키우려는 본사"
+      ],
+      "scope": [
+        "틱톡·쇼피 채널 운영",
+        "콘텐츠, 인플루언서, 라이브커머스",
+        "광고 집행과 판매 전환 관리",
+        "CS, 리뷰, 정산, 리포팅"
+      ],
+      "flow": [
+        "채널과 상품 우선순위 설정",
+        "콘텐츠와 캠페인 운영 계획",
+        "광고·라이브·인플루언서 실행",
+        "판매, CS, 정산 데이터로 개선"
+      ],
+      "proof": "마케팅을 별도 캠페인이 아니라 판매 채널 운영, 재고, 정산, 리포팅 안에서 관리합니다."
+    },
+    "en": {
+      "title": "TikTok and Shopee Marketing Operations",
+      "eyebrow": "Marketing & Ecommerce",
+      "meta": "Vietnam TikTok marketing, Shopee marketing, influencers, live commerce, content, ads, and sales conversion operations.",
+      "lead": "Our team in Vietnam plans content, advertising and live commerce. We use order and settlement data to choose products and channels for the next campaign.",
+      "bestFor": [
+        "Brands starting Shopee or TikTok Shop sales",
+        "Companies needing local content and influencer operations",
+        "Teams focused on conversion over impressions",
+        "Headquarters growing online sales with offline distribution"
+      ],
+      "scope": [
+        "TikTok and Shopee channel operations",
+        "Content, influencers, and live commerce",
+        "Advertising and conversion management",
+        "CS, reviews, settlement, and reporting"
+      ],
+      "flow": [
+        "Set channel and product priorities",
+        "Plan content and campaign operations",
+        "Execute ads, live commerce, and influencer work",
+        "Improve through sales, CS, and settlement data"
+      ],
+      "proof": "We manage marketing inside sales-channel operations, inventory, settlement, and reporting rather than as a separate campaign."
+    },
+    "related": [
+      "beauty-market-entry",
+      "fb-market-entry",
+      "it-systems-development"
+    ]
+  },
+  {
+    "slug": "master-brand-acquisition",
+    "ko": {
+      "title": "파트너·브랜드 개발",
+      "eyebrow": "Partner Development",
+      "meta": "베트남 현지 파트너, 운영자, 공급처, 유통사, 브랜드 도입, 마스터 운영권 개발.",
+      "lead": "베트남에서 브랜드를 함께 키울 파트너를 찾습니다. 사업 목표와 운영 책임, 수익 배분 방식을 검토하고 지역별 확장 계획을 세웁니다.",
+      "bestFor": [
+        "현지 파트너나 운영자를 찾아야 하는 브랜드",
+        "마스터 운영권이나 브랜드 도입 구조를 검토하는 회사",
+        "유통사, 공급처, 운영사를 동시에 봐야 하는 팀",
+        "장기 확장 파이프라인이 필요한 본사"
+      ],
+      "scope": [
+        "파트너 후보 발굴과 조건 검토",
+        "운영 책임과 수익 구조 정리",
+        "브랜드 도입, 마스터 권리, 계약 방향",
+        "확장 파이프라인과 관리 기준"
+      ],
+      "flow": [
+        "브랜드 목표와 파트너 요건 정의",
+        "후보 검토와 운영 적합성 확인",
+        "권리·책임·수익 구조 협의",
+        "성과 기준과 확장 단계 관리"
+      ],
+      "proof": "한국 협업 프로젝트와 현장 운영 경험을 기반으로 실제 실행 가능한 관계를 설계합니다."
+    },
+    "en": {
+      "title": "Partner and Brand Development",
+      "eyebrow": "Partner Development",
+      "meta": "Vietnam local partner, operator, supplier, distributor, brand introduction, and master operating rights development.",
+      "lead": "We identify partners for your brand in Vietnam and agree on operating responsibilities, commercial terms and expansion plans by region.",
+      "bestFor": [
+        "Brands looking for local partners or operators",
+        "Companies reviewing master rights or brand introduction structures",
+        "Teams evaluating distributors, suppliers, and operators together",
+        "Headquarters needing long-term expansion pipelines"
+      ],
+      "scope": [
+        "Partner candidate sourcing and condition review",
+        "Operating responsibility and profit structure",
+        "Brand introduction, master rights, and contract direction",
+        "Expansion pipeline and management standards"
+      ],
+      "flow": [
+        "Define brand goals and partner requirements",
+        "Review candidates and operating fit",
+        "Align rights, responsibilities, and profit structure",
+        "Manage performance standards and expansion stages"
+      ],
+      "proof": "Our Korea collaboration projects and field operating experience help us design relationships that can actually execute."
+    },
+    "related": [
+      "franchise-expansion",
+      "vietnam-sourcing",
+      "legal-advisory"
+    ]
+  }
+]
